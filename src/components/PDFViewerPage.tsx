@@ -8,6 +8,7 @@ import styles from "@/components/MainBlankState/background.module.css";
 import PDFControls from "@/components/PDFOpenState/PDFControls";
 import PDFEndBtn from "@/components/PDFOpenState/PDFEndBtn";
 import TitleComponent from "@/components/TitleComponent";
+import { useGeminiLivePdfSession } from "@/lib/llm/gemini-live/useGeminiLivePdfSession";
 
 const PDFFrame = dynamic(() => import("@/components/PDFOpenState/PDFFrame"), {
   loading: () => (
@@ -27,15 +28,25 @@ export default function PDFViewerPage() {
   const [pageCount, setPageCount] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
+  const { isVoiceActive, isVoiceBusy, stopVoiceSession, toggleVoiceSession } =
+    useGeminiLivePdfSession({
+      currentPage,
+      file: pdfFile,
+      goToPage: setCurrentPage,
+      pageCount,
+    });
+
   const isPdfOpen = pdfFile !== null;
 
   function handleUpload(file: File) {
+    void stopVoiceSession();
     setPdfFile(file);
     setCurrentPage(1);
     setPageCount(0);
   }
 
   function handleEnd() {
+    void stopVoiceSession();
     setPdfFile(null);
     setCurrentPage(1);
     setPageCount(0);
@@ -84,6 +95,14 @@ export default function PDFViewerPage() {
                   canGoPrevious={currentPage > 1}
                   onNext={handleNextPage}
                   onPrevious={handlePreviousPage}
+                  onVoiceToggle={() => {
+                    void toggleVoiceSession();
+                  }}
+                  voiceActive={isVoiceActive}
+                  voiceBusy={isVoiceBusy}
+                  voiceLabel={
+                    isVoiceActive ? "Stop voice session" : "Start voice session"
+                  }
                 />
               </div>
             </div>

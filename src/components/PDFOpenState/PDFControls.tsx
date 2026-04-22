@@ -6,7 +6,10 @@ type PDFControlsProps = {
   nextLabel?: string;
   onNext?: () => void;
   onPrevious?: () => void;
+  onVoiceToggle?: () => void;
   previousLabel?: string;
+  voiceActive?: boolean;
+  voiceBusy?: boolean;
   voiceLabel?: string;
 };
 
@@ -42,7 +45,10 @@ export default function PDFControls({
   nextLabel = "Next page",
   onNext,
   onPrevious,
+  onVoiceToggle,
   previousLabel = "Previous page",
+  voiceActive = false,
+  voiceBusy = false,
   voiceLabel = "Voice control",
 }: PDFControlsProps) {
   return (
@@ -55,8 +61,15 @@ export default function PDFControls({
         onClick={onPrevious}
       />
       <button
+        aria-pressed={voiceActive}
         aria-label={voiceLabel}
-        className="flex h-20 w-[5.25rem] shrink-0 items-center justify-center rounded-full bg-white/[0.08] transition-colors duration-150 hover:bg-white/[0.14] focus-visible:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80"
+        className={`flex h-20 w-[5.25rem] shrink-0 items-center justify-center rounded-full transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80 ${
+          voiceActive
+            ? "bg-[#163d91] shadow-[0_0_0_0.15rem_rgba(22,61,145,0.32)] hover:bg-[#1b4bae] focus-visible:bg-[#1b4bae]"
+            : "bg-white/[0.08] hover:bg-white/[0.14] focus-visible:bg-white/[0.14]"
+        } disabled:cursor-wait disabled:opacity-70`}
+        disabled={voiceBusy}
+        onClick={onVoiceToggle}
         type="button"
       >
         <Image
