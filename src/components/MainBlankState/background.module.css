@@ -1,0 +1,40 @@
+.blankCanvas {
+  --viewer-bg-start: var(--viewer-theme-bg-start, #1f1f1f);
+  --viewer-bg-mid: var(--viewer-theme-bg-mid, #121212);
+  --viewer-bg-end: var(--viewer-theme-bg-end, #040404);
+  --viewer-glow-color: var(--viewer-theme-glow-color, rgba(255, 255, 255, 0.06));
+  --viewer-scanline-color: var(
+    --viewer-theme-scanline-color,
+    rgba(255, 255, 255, 0.03)
+  );
+  --viewer-bottom-line: var(
+    --viewer-theme-bottom-line,
+    rgba(255, 255, 255, 0.12)
+  );
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, var(--viewer-glow-color), transparent 38%),
+    repeating-linear-gradient(
+      180deg,
+      var(--viewer-scanline-color) 0,
+      var(--viewer-scanline-color) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(
+      180deg,
+      var(--viewer-bg-start) 0%,
+      var(--viewer-bg-mid) 35%,
+      var(--viewer-bg-end) 100%
+    );
+}
+
+.blankCanvas::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-top: 1px solid var(--viewer-bottom-line);
+  pointer-events: none;
+}

@@ -1,0 +1,29 @@
+<svg
+  width="208"
+  height="198"
+  viewBox="0 0 208 198"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M56 136V146C56 155.941 64.0589 164 74 164H134C143.941 164 152 155.941 152 146V136"
+    stroke="white"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M104 128V58"
+    stroke="white"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M76 86L104 58L132 86"
+    stroke="white"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
